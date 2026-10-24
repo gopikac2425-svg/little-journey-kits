@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Screen-free travel activity kits for little journeys, restaurant visits and rainy days.">
+  <title>Little Journey Kits | Little hands, happy journeys</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --site-primary: #24584D;
+      --site-on-primary: #FFFFFF;
+      --site-secondary: #F1C9A8;
+      --site-on-secondary: #34271F;
+      --site-background: #FFF9F1;
+      --site-on-background: #263A34;
+      --site-font-body: 'Trebuchet MS', Arial, sans-serif;
+      --site-font-heading: Georgia, 'Times New Roman', serif;
+      --site-heading-scale: 1;
+      --site-spacing-scale: 1;
+      --site-radius-scale: 1;
+      --site-decoration-opacity: 1;
+      --surface: light-dark(#FFFFFF, #202B27);
+      --muted: light-dark(#68756E, #BAC7C0);
+      --border: light-dark(#E6E0D5, #45554D);
+      --soft: light-dark(#F5EDE2, #2A3932);
+      --accent: light-dark(#DCE9D9, #33483D);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--site-font-body); background: var(--site-background); color: var(--site-on-background); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .app { min-height: 100vh; background-color: var(--site-background); color: var(--site-on-background); }
+    .announcement { text-align: center; background: var(--site-primary); color: var(--site-on-primary); padding: calc(10px * var(--site-spacing-scale)) 16px; font-size: .82rem; letter-spacing: .03em; }
+    header { max-width: 1180px; margin: auto; padding: calc(22px * var(--site-spacing-scale)) 24px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; gap: 11px; align-items: center; text-decoration: none; }
+    .brand-mark { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--site-secondary); color: var(--site-on-secondary); font-size: 1.45rem; }
+    .brand-name { font-family: var(--site-font-heading); font-weight: bold; font-size: 1.25rem; line-height: 1.05; }
+    .brand-tag { display: block; margin-top: 5px; color: var(--muted); font-size: .72rem; letter-spacing: .04em; }
+    .nav { display: flex; gap: 22px; align-items: center; font-size: .92rem; }
+    .nav a { text-decoration: none; }
+    .cart-button, .button { border: 0; border-radius: calc(999px * var(--site-radius-scale)); padding: 12px 18px; background: var(--site-primary); color: var(--site-on-primary); font-weight: 700; }
+    .cart-button { white-space: nowrap; }
+    .hero { max-width: 1180px; margin: auto; padding: 28px 24px 64px; display: grid; grid-template-columns: 1.03fr .97fr; gap: 44px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); padding: 8px 13px; border-radius: 999px; font-size: .78rem; font-weight: bold; letter-spacing: .04em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: var(--site-font-heading); }
+    h1 { font-size: clamp(2.7rem, 5vw, 4.8rem); line-height: 1.02; letter-spacing: -.04em; margin: 20px 0; font-weight: 600; }
+    h1 em { color: var(--site-primary); font-weight: 500; }
+    .hero p { color: var(--muted); font-size: 1.08rem; line-height: 1.75; max-width: 510px; }
+    .hero-actions { display: flex; gap: 12px; align-items: center; margin-top: 26px; flex-wrap: wrap; }
+    .button.secondary { background: transparent; border: 1px solid var(--border); color: var(--site-on-background); }
+    .microcopy { font-size: .8rem !important; margin-top: 16px; }
+    .hero-art { min-height: 400px; border-radius: calc(30px * var(--site-radius-scale)); background: var(--site-secondary); padding: 24px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .hero-art:before, .hero-art:after { content: ''; position: absolute; border-radius: 50%; opacity: var(--site-decoration-opacity); }
+    .hero-art:before { width: 260px; height: 260px; background: #E7A77E; top: -95px; right: -70px; }
+    .hero-art:after { width: 180px; height: 180px; background: #D8E5D2; bottom: -70px; left: -40px; }
+    .kit-card { position: relative; z-index: 1; width: min(100%, 365px); padding: 24px; border-radius: 22px; background: #FFFDF8; color: #263A34; box-shadow: 0 18px 55px #49321f25; transform: rotate(-2deg); }
+    .kit-card .mini-label { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #567265; font-weight: bold; }
+    .kit-card h3 { font-size: 2rem; margin: 10px 0; }
+    .activity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+    .activity { aspect-ratio: 1; border-radius: 13px; display: grid; place-items: center; font-size: 2rem; background: #F4E6D6; }
+    .activity:nth-child(2) { background: #DDE9D8; }
+    .activity:nth-child(3) { background: #F6D9D5; }
+    .kit-foot { display: flex; justify-content: space-between; font-size: .8rem; color: #64756C; }
+    .trust-strip { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); }
+    .trust-inner { max-width: 1180px; margin: auto; padding: 18px 24px; display: flex; justify-content: space-around; gap: 18px; flex-wrap: wrap; font-size: .86rem; }
+    .trust-inner span { display: flex; align-items: center; gap: 8px; }
+    section { max-width: 1180px; margin: auto; padding: 70px 24px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; }
+    .section-heading h2 { font-size: clamp(2rem, 3vw, 3rem); margin: 10px 0 0; font-weight: 500; }
+    .section-heading p { color: var(--muted); max-width: 420px; line-height: 1.65; margin: 0; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .product { border: 1px solid var(--border); border-radius: calc(20px * var(--site-radius-scale)); overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+    .product-art { min-height: 220px; display: grid; place-items: center; position: relative; background: #F1E3D4; }
+    .product:nth-child(2) .product-art { background: #E1EAD9; }
+    .product:nth-child(3) .product-art { background: #F4DAD5; }
+    .product-art .emoji { font-size: 5rem; filter: drop-shadow(0 8px 4px #00000010); }
+    .product-art .pill { position: absolute; top: 14px; left: 14px; background: #FFFDF8; color: #34574B; padding: 7px 10px; border-radius: 99px; font-size: .72rem; font-weight: bold; }
+    .product-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .product-body h3 { font-size: 1.45rem; margin: 0 0 8px; font-weight: 600; }
+    .product-body p { color: var(--muted); line-height: 1.6; font-size: .91rem; margin: 0 0 18px; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+    .price { font-size: 1.3rem; font-weight: bold; }
+    .small-button { border: 0; border-radius: 99px; padding: 10px 14px; background: var(--site-primary); color: white; font-weight: bold; }
+    .bundle { background: var(--site-primary); color: var(--site-on-primary); border-radius: calc(28px * var(--site-radius-scale)); padding: 38px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; }
+    .bundle h2 { font-size: clamp(2rem, 3vw, 2.8rem); margin: 10px 0; }
+    .bundle p { line-height: 1.7; max-width: 620px; opacity: .85; }
+    .bundle .button { background: var(--site-secondary); color: var(--site-on-secondary); }
+    .bundle-price { font-size: 2.1rem; font-family: var(--site-font-heading); white-space: nowrap; }
+    .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .how { padding: 22px; border-radius: 18px; background: var(--soft); }
+    .how .number { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--site-secondary); color: var(--site-on-secondary); font-weight: bold; }
+    .how h3 { margin: 16px 0 8px; font-size: 1.35rem; }
+    .how p { color: var(--muted); line-height: 1.65; margin-bottom: 0; }
+    .faq { max-width: 850px; }
+    details { border-bottom: 1px solid var(--border); padding: 18px 0; }
+    summary { cursor: pointer; font-weight: bold; }
+    details p { color: var(--muted); line-height: 1.7; }
+    footer { background: var(--soft); padding: 35px 24px; }
+    .footer-inner { max-width: 1180px; margin: auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: .85rem; }
+    .footer-inner strong { color: var(--site-on-background); }
+    .notice { max-width: 1180px; margin: 0 auto 25px; padding: 0 24px; font-size: .8rem; color: var(--muted); }
+    .overlay { display: none; position: fixed; inset: 0; z-index: 10; background: #17241fcc; }
+    .overlay.open { display: block; }
+    .drawer { position: absolute; right: 0; top: 0; height: 100%; width: min(100%, 460px); background: var(--site-background); padding: 24px; overflow: auto; box-shadow: -15px 0 40px #0002; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+    .drawer-head h2 { margin: 0; }
+    .icon-button { border: 1px solid var(--border); background: var(--surface); color: var(--site-on-background); border-radius: 50%; width: 40px; height: 40px; font-size: 1.2rem; }
+    .cart-line { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .cart-emoji { background: var(--soft); border-radius: 12px; height: 54px; display: grid; place-items: center; font-size: 1.7rem; }
+    .cart-line strong { display: block; font-size: .93rem; }
+    .cart-line small { color: var(--muted); }
+    .qty { display: flex; align-items: center; gap: 9px; margin-top: 8px; }
+    .qty button { border: 1px solid var(--border); background: var(--surface); color: var(--site-on-background); border-radius: 50%; width: 25px; height: 25px; }
+    .cart-summary { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .total-line { display: flex; justify-content: space-between; margin: 9px 0; }
+    .checkout-form { display: grid; gap: 12px; margin-top: 20px; }
+    .checkout-form label { font-size: .82rem; font-weight: bold; }
+    .checkout-form input, .checkout-form select { width: 100%; margin-top: 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--site-on-background); padding: 12px; }
+    .fine-print { color: var(--muted); font-size: .77rem; line-height: 1.5; }
+    .empty { text-align: center; padding: 45px 10px; color: var(--muted); }
+    .empty .emoji { font-size: 3rem; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--site-primary); color: white; padding: 13px 18px; border-radius: 99px; z-index: 20; box-shadow: 0 5px 25px #0002; display: none; max-width: calc(100% - 32px); text-align: center; }
+    .toast.show { display: block; }
+    @media (prefers-color-scheme: dark) {
+      .hero-art { background: #564637; }
+      .hero-art:before { background: #895D43; }
+      .kit-card { background: #FFFDF8; color: #263A34; }
+      .product-art { background: #51453B; }
+      .product:nth-child(2) .product-art { background: #39483B; }
+      .product:nth-child(3) .product-art { background: #513C3A; }
+      .product-art .pill { background: #202B27; color: #E4F1E7; }
+    }
+    @media (max-width: 800px) {
+      .nav a { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 10px; }
+      .hero-art { min-height: 330px; }
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      .product:last-child { grid-column: span 2; }
+      .product:last-child .product-art { min-height: 180px; }
+      .bundle { grid-template-columns: 1fr; }
+      .bundle-price { font-size: 1.7rem; }
+    }
+    @media (max-width: 520px) {
+      header { padding: 16px; }
+      .brand-name { font-size: 1.05rem; }
+      .brand-tag { font-size: .64rem; }
+      .brand-mark { width: 39px; height: 39px; }
+      .cart-button { padding: 10px 12px; font-size: .82rem; }
+      .hero { padding: 20px 18px 42px; }
+      h1 { font-size: 2.75rem; }
+      .hero-art { min-height: 300px; padding: 16px; }
+      .kit-card { padding: 18px; }
+      section { padding: 48px 18px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 12px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .product:last-child { grid-column: auto; }
+      .product-art, .product:last-child .product-art { min-height: 205px; }
+      .how-grid { grid-template-columns: 1fr; }
+      .bundle { padding: 25px; }
+      .trust-inner { justify-content: flex-start; padding: 15px 18px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app" id="top">
+  <div class="announcement">Little adventures start here · Thoughtful screen-free fun</div>
+  <header>
+    <a class="brand" href="#top" aria-label="Little Journey Kits home">
+      <span class="brand-mark" aria-hidden="true">✿</span>
+      <span><span class="brand-name">little journey kits</span><span class="brand-tag">LITTLE HANDS, HAPPY JOURNEYS</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#shop">Shop kits</a><a href="#our-idea">Our idea</a><a href="#faq">FAQs</a>
+      <button class="cart-button" id="open-cart">Basket (<span id="cart-count">0</span>)</button>
+    </nav>
+    <button class="cart-button mobile-cart" id="open-cart-mobile" style="display:none">Basket (<span id="cart-count-mobile">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">✦ Made for little explorers</span>
+        <h1>Less screen time.<br>More <em>little moments.</em></h1>
+        <p>Thoughtful activity kits for curious little hands — made for plane journeys, restaurant waits, family road trips and those wonderfully unpredictable days out.</p>
+        <div class="hero-actions"><a class="button" href="#shop" style="text-decoration:none">Explore the kits ↗</a><a class="button secondary" href="#our-idea" style="text-decoration:none">Why parents love them</a></div>
+        <p class="microcopy">A little bag of ideas for your next big adventure.</p>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a children's activity kit">
+        <div class="kit-card">
+          <span class="mini-label">Your little journey companion</span>
+          <h3>Busy hands,<br>happy hearts.</h3>
+          <div class="activity-grid"><div class="activity">✏️</div><div class="activity">🌈</div><div class="activity">🦊</div><div class="activity">⭐</div><div class="activity">🖍️</div><div class="activity">☁️</div></div>
+          <div class="kit-foot"><span>PLAY · IMAGINE · EXPLORE</span><span>♡</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip"><div class="trust-inner"><span>✦ Screen-free activity ideas</span><span>♡ Made for family moments</span><span>✈️ Travel-friendly inspiration</span><span>☼ Rainy-day ready</span></div></div>
+
+    <section id="shop">
+      <div class="section-heading"><div><span class="eyebrow">The little shop</span><h2>Pick your next adventure</h2></div><p>Small, thoughtful bundles designed to make the waiting part of family life feel a little easier.</p></div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="bundle">
+        <div><span class="eyebrow" style="background:#FFFFFF25;color:#FFFFFF">The family favourite</span><h2>The Little Journey Bundle</h2><p>Combine travel activities, creative play and quiet-time ideas in one easy-to-pack bundle. This is a proposed bundle concept; final contents and safety details should be confirmed before selling.</p><button class="button" id="add-bundle">Add bundle to basket</button></div>
+        <div class="bundle-price">£24.99 <div style="font: .8rem var(--site-font-body);opacity:.8;margin-top:5px">Illustrative price</div></div>
+      </div>
+    </section>
+
+    <section id="our-idea">
+      <div class="section-heading"><div><span class="eyebrow">A little less stress</span><h2>Made for real family life</h2></div><p>Because the journey is part of the adventure — even when you're waiting for dinner or stuck in traffic.</p></div>
+      <div class="how-grid">
+        <article class="how"><div class="number">1</div><h3>Pack a little joy</h3><p>Choose compact activities that fit in a day bag and are easy to bring out when little hands need something to do.</p></article>
+        <article class="how"><div class="number">2</div><h3>Make waiting easier</h3><p>Keep a few creative ideas ready for flights, cafes, appointments and long journeys together.</p></article>
+        <article class="how"><div class="number">3</div><h3>Enjoy the moment</h3><p>Give children a chance to draw, imagine and explore while you share the journey beside them.</p></article>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="section-heading"><div><span class="eyebrow">Good to know</span><h2>Little questions, answered</h2></div></div>
+      <details><summary>What ages are these kits for?</summary><p>Age ranges depend on the final product. Each live product listing must state its verified age recommendation, small-parts warnings and supervision requirements. This prototype does not certify any product as safe.</p></details>
+      <details><summary>How long does delivery take?</summary><p>Delivery estimates are not configured yet. Before launching, replace this text with the supplier's confirmed dispatch and delivery times, and update customers if an order is delayed.</p></details>
+      <details><summary>Can I return an order?</summary><p>Your live returns policy must reflect UK consumer law and your actual fulfilment arrangements. Online customers generally have cancellation rights for many purchases. Do not publish a final policy until it has been checked.</p></details>
+      <details><summary>Is checkout live?</summary><p>Stripe Checkout is configured in the code, but payments work only after the owner installs the backend, adds Stripe API keys and deploys the site over HTTPS. Supplier fulfilment is not yet connected.</p></details>
+    </section>
+  </main>
+  <div class="notice">Store setup template. Product descriptions, prices, shipping, safety documentation, privacy notice and returns terms must be verified before accepting real orders.</div>
+  <footer><div class="footer-inner"><div><strong>little journey kits</strong><br>Little hands, happy journeys.</div><div>Contact: add your business email before launch</div><div>© <span id="year"></span> Little Journey Kits</div></div></footer>
+</div>
+
+<div class="overlay" id="cart-overlay" aria-hidden="true">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="drawer-head"><h2 id="cart-title">Your basket</h2><button class="icon-button" id="close-cart" aria-label="Close basket">×</button></div>
+    <div id="cart-items"></div>
+    <div id="cart-bottom"></div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  // DEMO ONLY: prices and products below are examples, not confirmed supplier offers.
+  // For production, connect checkout to a secure backend/payment provider and a supplier API.
+  const products = [
+    { id: 'travel', name: 'Tiny Traveller Activity Kit', price: 19.99, emoji: '✈️', label: 'For journeys', description: 'A compact mix of drawing and activity ideas for flights, car rides and days out.' },
+    { id: 'creative', name: 'Little Creative Pack', price: 14.99, emoji: '🎨', label: 'Creative play', description: 'A small creative-play concept for quiet moments at home, cafes or on holiday.' },
+    { id: 'quiet', name: 'Quiet-Time Adventure Kit', price: 24.99, emoji: '🦊', label: 'Parent favourite', description: 'A themed quiet-time bundle concept for waiting rooms, restaurant visits and rainy days.' }
+  ];
+  const bundle = { id: 'bundle', name: 'The Little Journey Bundle', price: 24.99, emoji: '🎒', label: 'Bundle', description: 'A proposed combined travel and creative activity bundle.' };
+  let cart = {};
+  const money = n => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(n);
+  const allProducts = [...products, bundle];
+
+  function renderProducts() {
+    document.getElementById('product-grid').innerHTML = products.map(p => `
+      <article class="product">
+        <div class="product-art"><span class="pill">${p.label}</span><span class="emoji" aria-hidden="true">${p.emoji}</span></div>
+        <div class="product-body"><h3>${p.name}</h3><p>${p.description}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="small-button" data-add="${p.id}">Add to basket +</button></div></div>
+      </article>`).join('');
+    document.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => addToCart(btn.dataset.add)));
+  }
+  function addToCart(id) {
+    cart[id] = (cart[id] || 0) + 1;
+    renderCart(); showToast('Added to your basket ♡');
+  }
+  function changeQty(id, amount) {
+    cart[id] = (cart[id] || 0) + amount;
+    if (cart[id] <= 0) delete cart[id];
+    renderCart();
+  }
+  function countItems() { return Object.values(cart).reduce((sum, qty) => sum + qty, 0); }
+  function subtotal() { return Object.entries(cart).reduce((sum, [id, qty]) => sum + allProducts.find(p => p.id === id).price * qty, 0); }
+  function renderCart() {
+    const count = countItems();
+    document.getElementById('cart-count').textContent = count;
+    document.getElementById('cart-count-mobile').textContent = count;
+    const items = document.getElementById('cart-items');
+    const bottom = document.getElementById('cart-bottom');
+    if (!count) {
+      items.innerHTML = '<div class="empty"><div class="emoji">🧺</div><h3>Your basket is waiting</h3><p>Add a little adventure to get started.</p></div>';
+      bottom.innerHTML = '';
+      return;
+    }
+    items.innerHTML = Object.entries(cart).map(([id, qty]) => {
+      const p = allProducts.find(item => item.id === id);
+      return `<div class="cart-line"><div class="cart-emoji">${p.emoji}</div><div><strong>${p.name}</strong><small>${money(p.price)} each</small><div class="qty"><button data-qty="${id}" data-delta="-1" aria-label="Remove one ${p.name}">−</button><span>${qty}</span><button data-qty="${id}" data-delta="1" aria-label="Add one ${p.name}">+</button></div></div><strong>${money(p.price * qty)}</strong></div>`;
+    }).join('');
+    items.querySelectorAll('[data-qty]').forEach(btn => btn.addEventListener('click', () => changeQty(btn.dataset.qty, Number(btn.dataset.delta))));
+    bottom.innerHTML = `<div class="cart-summary"><div class="total-line"><span>Subtotal</span><strong>${money(subtotal())}</strong></div><div class="total-line"><span>Delivery</span><span>Confirmed at launch</span></div><p class="fine-print">Shipping is confirmed before launch. Secure payment is handled by Stripe Checkout.</p><button class="button" id="checkout-button" style="width:100%;margin-top:12px">Continue to secure checkout</button><div id="checkout-area"></div></div>`;
+    document.getElementById('checkout-button').addEventListener('click', showCheckout);
+  }
+  async function showCheckout() {
+    const area = document.getElementById('checkout-area');
+    area.innerHTML = `<div class="checkout-form"><p><strong>Secure checkout</strong></p><p class="fine-print">You will be redirected to Stripe's secure checkout page to enter your delivery details and payment information. Your card details are never entered on this website.</p><button class="button" id="pay-with-stripe" type="button">Pay securely with Stripe</button><p class="fine-print" id="payment-message" role="status"></p></div>`;
+    document.getElementById('pay-with-stripe').addEventListener('click', async () => {
+      const button = document.getElementById('pay-with-stripe');
+      const message = document.getElementById('payment-message');
+      button.disabled = true;
+      button.textContent = 'Connecting to secure checkout…';
+      message.textContent = '';
+      try {
+        const response = await fetch('/api/create-checkout-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: Object.entries(cart).map(([id, quantity]) => ({ id, quantity })) })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.url) throw new Error(result.error || 'Checkout could not be started.');
+        window.location.assign(result.url);
+      } catch (error) {
+        message.textContent = error.message || 'Unable to start checkout. Please try again.';
+        button.disabled = false;
+        button.textContent = 'Try secure checkout again';
+      }
+    });
+  }
+
+  // Show a status message after Stripe redirects the customer back.
+  (async function handlePaymentReturn() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('payment') === 'success') {
+      const sessionId = params.get('session_id');
+      if (!sessionId) return;
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = overlay.querySelector('.drawer');
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.getElementById('cart-title').textContent = 'Checking your payment';
+      document.getElementById('cart-items').innerHTML = '<div class="empty"><div class="emoji">⏳</div><p>Checking payment status securely…</p></div>';
+      document.getElementById('cart-bottom').innerHTML = '';
+      try {
+        const response = await fetch('/api/session-status?session_id=' + encodeURIComponent(sessionId));
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not verify payment.');
+        if (result.payment_status === 'paid') {
+          document.getElementById('cart-title').textContent = 'Thank you for your order!';
+          document.getElementById('cart-items').innerHTML = '<div class="empty"><div class="emoji">♡</div><h3>Payment confirmed</h3><p>Your payment was successful. Keep your Stripe receipt for reference.</p><p class="fine-print">Order fulfilment is not yet connected to a supplier. The store owner must process and dispatch this order until that integration is configured.</p></div>';
+          cart = {};
+          renderCart();
+          // Reapply the confirmation view after clearing the local basket.
+          document.getElementById('cart-title').textContent = 'Thank you for your order!';
+          document.getElementById('cart-items').innerHTML = '<div class="empty"><div class="emoji">♡</div><h3>Payment confirmed</h3><p>Your payment was successful. Keep your Stripe receipt for reference.</p><p class="fine-print">Supplier fulfilment is not connected yet. The store owner must process and dispatch this order manually.</p></div>';
+        } else {
+          document.getElementById('cart-title').textContent = 'Payment not completed';
+          document.getElementById('cart-items').innerHTML = '<div class="empty"><h3>Payment still pending</h3><p>We could not confirm a completed payment. Please check your Stripe receipt before trying again.</p></div>';
+        }
+        history.replaceState({}, '', window.location.pathname);
+      } catch (error) {
+        document.getElementById('cart-title').textContent = 'Payment status';
+        document.getElementById('cart-items').innerHTML = '<div class="empty"><h3>We could not verify the payment</h3><p>Do not pay again until you have checked your Stripe receipt or contacted the store.</p></div>';
+      }
+    } else if (params.get('payment') === 'cancelled') {
+      showToast('Checkout cancelled. Your basket is still here.');
+      history.replaceState({}, '', window.location.pathname);
+    }
+  })();
+  function openCart() {
+    document.getElementById('cart-overlay').classList.add('open');
+    document.getElementById('cart-overlay').setAttribute('aria-hidden', 'false');
+    document.getElementById('close-cart').focus();
+  }
+  function closeCart() {
+    document.getElementById('cart-overlay').classList.remove('open');
+    document.getElementById('cart-overlay').setAttribute('aria-hidden', 'true');
+  }
+  let toastTimer;
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+  document.getElementById('open-cart').addEventListener('click', openCart);
+  document.getElementById('open-cart-mobile').addEventListener('click', openCart);
+  document.getElementById('close-cart').addEventListener('click', closeCart);
+  document.getElementById('cart-overlay').addEventListener('click', e => { if (e.target.id === 'cart-overlay') closeCart(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+  document.getElementById('add-bundle').addEventListener('click', () => addToCart('bundle'));
+  document.getElementById('year').textContent = new Date().getFullYear();
+  if (window.matchMedia('(max-width: 800px)').matches) {
+    document.querySelector('header .nav').style.display = 'none';
+    document.getElementById('open-cart-mobile').style.display = 'block';
+  }
+  window.matchMedia('(max-width: 800px)').addEventListener('change', e => {
+    document.querySelector('header .nav').style.display = e.matches ? 'none' : 'flex';
+    document.getElementById('open-cart-mobile').style.display = e.matches ? 'block' : 'none';
+  });
+  renderProducts(); renderCart();
+</script>
+</body>
+</html>

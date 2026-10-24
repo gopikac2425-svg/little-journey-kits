@@ -1,0 +1,10 @@
+{
+  "name": "little-journey-kits-stripe-checkout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Little Journey Kits storefront with Stripe Checkout starter integration",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "dotenv": "^16.4.7", "express": "^4.21.2", "stripe": "^17.7.0" }
+}
