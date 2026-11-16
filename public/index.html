@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Family-friendly finds from Little Packets, including screen-free activity kits and children’s school uniform essentials.">
-  <title>Little Journey Kits | Little hands, happy journeys</title>
+  <meta name="description" content="Little Packets brings together Little Journey Kits and children’s schoolwear in one thoughtful online shop.">
+  <title>Little Packets | A thoughtful little shop for little people</title>
   <style>
     :root {
-      color-scheme: light dark;
-      --site-primary: #24584D;
+      color-scheme: light;
+      --site-primary: #304D42;
       --site-on-primary: #FFFFFF;
-      --site-secondary: #F1C9A8;
+      --site-secondary: #E8C3A8;
       --site-on-secondary: #34271F;
-      --site-background: #FFF9F1;
-      --site-on-background: #263A34;
+      --site-background: #FBF8F2;
+      --site-on-background: #2E3D35;
       --site-font-body: 'Trebuchet MS', Arial, sans-serif;
       --site-font-heading: Georgia, 'Times New Roman', serif;
       --site-heading-scale: 1;
@@ -179,18 +179,117 @@
       .bundle { padding: 25px; }
       .trust-inner { justify-content: flex-start; padding: 15px 18px; }
     }
+
+    /* Little Packets premium boutique refresh */
+    :root {
+      --site-primary: #354F43;
+      --site-secondary: #E8C7AF;
+      --site-background: #FAF7F0;
+      --site-on-background: #293B32;
+      --muted: #788078;
+      --border: #E8E0D5;
+      --soft: #F1EDE4;
+      --accent: #E8EEE5;
+      --surface: #FFFEFB;
+    }
+    body { background: #FAF7F0; letter-spacing: .005em; }
+    .announcement { background: #354F43; letter-spacing: .09em; text-transform: uppercase; font-size: .7rem; }
+    header { max-width: 1280px; padding-top: 25px; padding-bottom: 25px; }
+    .brand { gap: 13px; }
+    .brand-mark { width: 52px; height: 52px; border-radius: 17px 17px 17px 5px; background: #E8C7AF; color: #354F43; font-size: 1.55rem; box-shadow: 0 5px 14px #59463212; }
+    .brand-name { font-size: 1.55rem; letter-spacing: -.035em; color: #354F43; }
+    .brand-tag { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; }
+    .nav { gap: 25px; font-size: .87rem; }
+    .nav a { color: #526257; transition: color .2s ease; }
+    .nav a:hover { color: #B77C5D; }
+    .cart-button, .button, .small-button { background: #354F43; box-shadow: 0 5px 14px #354f4317; transition: transform .2s ease, background .2s ease; }
+    .cart-button:hover, .button:hover, .small-button:hover { background: #243B31; transform: translateY(-1px); }
+    .hero { max-width: 1280px; padding-top: 42px; padding-bottom: 76px; grid-template-columns: 1fr 1fr; gap: 65px; }
+    .eyebrow { background: #E9EEE5; color: #526D58; letter-spacing: .12em; font-size: .68rem; }
+    h1 { font-size: clamp(3rem, 5.4vw, 5.25rem); line-height: 1.03; color: #30483B; }
+    h1 em { color: #B77C5D; font-style: italic; }
+    .hero p { color: #727D73; font-size: 1.02rem; }
+    .hero-art { min-height: 440px; border-radius: 34px 34px 34px 8px; background: #E9E5D9; }
+    .hero-art:before { background: #D8B79F; width: 300px; height: 300px; }
+    .hero-art:after { background: #CBD8C8; }
+    .kit-card { border-radius: 5px 24px 24px 24px; padding: 30px; box-shadow: 0 22px 65px #49321f20; transform: rotate(-1.5deg); border: 1px solid #EAE2D6; }
+    .kit-card h3 { color: #354F43; font-size: 2.2rem; }
+    .activity { border-radius: 15px; }
+    .trust-strip { background: #F4F0E7; border-color: #EAE3D8; }
+    .trust-inner { max-width: 1280px; color: #5E6C60; font-size: .8rem; letter-spacing: .025em; }
+    section { max-width: 1280px; padding-top: 78px; padding-bottom: 78px; }
+    .section-heading h2 { color: #30483B; font-size: clamp(2.2rem, 3.5vw, 3.2rem); }
+    .section-heading p { color: #788078; font-size: .93rem; }
+    .product-grid { gap: 20px; }
+    .product { border-color: #E9E1D6; border-radius: 6px 22px 22px 22px; box-shadow: 0 9px 28px #4a3b2910; transition: transform .2s ease, box-shadow .2s ease; }
+    .product:hover { transform: translateY(-4px); box-shadow: 0 15px 34px #4a3b2918; }
+    .product-art { min-height: 230px; background: #F0E6DA; }
+    .product:nth-child(2) .product-art { background: #E5EBDD; }
+    .product:nth-child(3) .product-art { background: #F1E1DC; }
+    .product-art .emoji { font-size: 4.6rem; }
+    .product-art .pill { color: #526D58; letter-spacing: .04em; text-transform: uppercase; font-size: .65rem; }
+    .product-body { padding: 23px; }
+    .product-body h3 { color: #354F43; font-size: 1.35rem; }
+    .price { color: #354F43; }
+    .bundle { border-radius: 6px 30px 30px 30px; background: #354F43; }
+    .uniform-intro { background: #F1EDE4; border-color: #E6DED2; border-radius: 6px 24px 24px 24px; }
+    .uniform-card { border-color: #E8E0D5; border-radius: 6px 18px 18px 18px; box-shadow: 0 7px 22px #4a3b290a; }
+    .uniform-art { background: #E6EDE4; }
+    .uniform-card:nth-child(2) .uniform-art { background: #F1E2DB; }
+    .uniform-card:nth-child(3) .uniform-art { background: #EEE8DC; }
+    .uniform-card:nth-child(4) .uniform-art { background: #E5E7ED; }
+    .coming-soon { background: #E9EEE5; color: #526D58; letter-spacing: .09em; }
+    .how { background: #F1EDE4; border-radius: 6px 20px 20px 20px; }
+    .faq details { border-color: #E8E0D5; }
+    footer { background: #354F43; color: #F8F5ED; }
+    footer .footer-inner { color: #F8F5ED; }
+    footer span, footer a { color: #D8E0D7; }
+    .notice { background: #F0EAE0; color: #6D756D; }
+    .collection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .collection-card { min-height: 275px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 6px 26px 26px 26px; overflow: hidden; text-decoration: none; position: relative; isolation: isolate; }
+    .collection-card:after { content: ''; position: absolute; width: 230px; height: 230px; border-radius: 50%; right: -50px; bottom: -95px; background: #ffffff42; z-index: -1; }
+    .collection-card.journey { background: #E8EBDD; }
+    .collection-card.school { background: #F0E0D7; }
+    .collection-kicker { color: #617361; font-size: .67rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; }
+    .collection-card h3 { color: #30483B; font-size: clamp(1.8rem, 3vw, 2.55rem); line-height: 1.08; margin: 12px 0; max-width: 330px; }
+    .collection-card p { color: #69756B; line-height: 1.65; max-width: 360px; margin: 0; }
+    .collection-link { display: inline-flex; align-items: center; gap: 9px; color: #354F43; font-weight: 700; margin-top: 25px; }
+    .collection-symbol { position: absolute; right: 25px; bottom: 22px; font-size: 4.2rem; opacity: .72; }
+    .section-kicker { display: block; color: #A4775D; font-size: .68rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 700; margin-bottom: 7px; }
+    .uniform-note { margin-top: 20px; padding: 16px 18px; background: #F7F3EB; border-left: 3px solid #C99B7B; color: #6F796F; font-size: .85rem; line-height: 1.6; }
+    @media (max-width: 800px) {
+      header { flex-wrap: wrap; }
+      .nav { display: flex !important; flex-wrap: wrap; justify-content: center; width: 100%; gap: 12px 18px; }
+      .nav a { display: inline !important; }
+      .mobile-cart { display: none !important; }
+      .hero { grid-template-columns: 1fr; gap: 30px; }
+      .collection-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      header { padding: 16px 18px; }
+      .brand-name { font-size: 1.35rem; }
+      .brand-mark { width: 46px; height: 46px; }
+      .nav { font-size: .78rem; gap: 10px 14px; }
+      .hero { padding: 28px 18px 48px; }
+      h1 { font-size: 3rem; }
+      .hero-art { min-height: 330px; }
+      .collection-card { min-height: 245px; padding: 24px; }
+      section { padding: 54px 18px; }
+      .uniform-grid { grid-template-columns: 1fr 1fr; }
+    }
+
   </style>
 </head>
 <body>
 <div class="app" id="top">
-  <div class="announcement">Little adventures start here · Thoughtful screen-free fun</div>
+  <div class="announcement">Thoughtful little finds for journeys, play and school days</div>
   <header>
-    <a class="brand" href="#top" aria-label="Little Journey Kits home">
+    <a class="brand" href="#top" aria-label="Little Packets home">
       <span class="brand-mark" aria-hidden="true">✿</span>
-      <span><span class="brand-name">little journey kits</span><span class="brand-tag">LITTLE HANDS, HAPPY JOURNEYS</span></span>
+      <span><span class="brand-name">little packets</span><span class="brand-tag">LITTLE THINGS FOR LITTLE PEOPLE</span></span>
     </a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#shop">Shop kits</a><a href="#school-uniform">School uniform</a><a href="#our-idea">Our idea</a><a href="#faq">FAQs</a>
+      <a href="#collections">Shop all</a><a href="#shop">Journey kits</a><a href="#school-uniform">Schoolwear</a><a href="#our-idea">Our story</a><a href="#faq">FAQs</a>
       <button class="cart-button" id="open-cart">Basket (<span id="cart-count">0</span>)</button>
     </nav>
     <button class="cart-button mobile-cart" id="open-cart-mobile" style="display:none">Basket (<span id="cart-count-mobile">0</span>)</button>
@@ -199,26 +298,34 @@
   <main>
     <section class="hero">
       <div>
-        <span class="eyebrow">✦ Made for little explorers</span>
-        <h1>Less screen time.<br>More <em>little moments.</em></h1>
-        <p>Thoughtful activity kits for curious little hands — made for plane journeys, restaurant waits, family road trips and those wonderfully unpredictable days out.</p>
-        <div class="hero-actions"><a class="button" href="#shop" style="text-decoration:none">Explore the kits ↗</a><a class="button secondary" href="#our-idea" style="text-decoration:none">Why parents love them</a></div>
-        <p class="microcopy">A little bag of ideas for your next big adventure.</p>
+        <span class="eyebrow">✦ A thoughtful little shop</span>
+        <h1>Little things for <em>little people.</em></h1>
+        <p>Welcome to Little Packets — a growing collection of thoughtful finds for childhood. Discover screen-free activity kits for family adventures and everyday school essentials, all in one happy little shop.</p>
+        <div class="hero-actions"><a class="button" href="#collections" style="text-decoration:none">Explore the collections ↗</a><a class="button secondary" href="#our-idea" style="text-decoration:none">Our little story</a></div>
+        <p class="microcopy">Two lovely collections, one easy place to shop.</p>
       </div>
-      <div class="hero-art" aria-label="Illustration of a children's activity kit">
+      <div class="hero-art" aria-label="Little Packets boutique-inspired brand illustration">
         <div class="kit-card">
-          <span class="mini-label">Your little journey companion</span>
-          <h3>Busy hands,<br>happy hearts.</h3>
-          <div class="activity-grid"><div class="activity">✏️</div><div class="activity">🌈</div><div class="activity">🦊</div><div class="activity">⭐</div><div class="activity">🖍️</div><div class="activity">☁️</div></div>
-          <div class="kit-foot"><span>PLAY · IMAGINE · EXPLORE</span><span>♡</span></div>
+          <span class="mini-label">A little packet of joy</span>
+          <h3>Made for<br>little moments.</h3>
+          <div class="activity-grid"><div class="activity">✏️</div><div class="activity">🎒</div><div class="activity">🌼</div><div class="activity">📚</div><div class="activity">🧸</div><div class="activity">♡</div></div>
+          <div class="kit-foot"><span>DISCOVER · PLAY · GROW</span><span>✿</span></div>
         </div>
+      </div>
+    </section>
+
+    <section id="collections" style="padding-top:8px">
+      <div class="section-heading"><div><span class="eyebrow">Find your little something</span><h2>Shop our collections</h2></div><p>From happy journeys to school-day essentials, explore the collections growing under the Little Packets name.</p></div>
+      <div class="collection-grid">
+        <a class="collection-card journey" href="#shop"><div><span class="collection-kicker">Play · imagine · explore</span><h3>Little Journey Kits</h3><p>Screen-free activity ideas for plane journeys, road trips, restaurant waits and quiet moments.</p></div><span class="collection-link">Explore activity kits <span aria-hidden="true">↗</span></span><span class="collection-symbol" aria-hidden="true">✈</span></a>
+        <a class="collection-card school" href="#school-uniform"><div><span class="collection-kicker">Ready for little learners</span><h3>Kids’ School Uniform</h3><p>Everyday schoolwear essentials are coming soon, with practical styles for busy school days.</p></div><span class="collection-link">Explore schoolwear <span aria-hidden="true">↗</span></span><span class="collection-symbol" aria-hidden="true">🎒</span></a>
       </div>
     </section>
 
     <div class="trust-strip"><div class="trust-inner"><span>✦ Screen-free activity ideas</span><span>♡ Made for family moments</span><span>✈️ Travel-friendly inspiration</span><span>☼ Rainy-day ready</span></div></div>
 
     <section id="shop">
-      <div class="section-heading"><div><span class="eyebrow">The little shop</span><h2>Pick your next adventure</h2></div><p>Small, thoughtful bundles designed to make the waiting part of family life feel a little easier.</p></div>
+      <div class="section-heading"><div><span class="section-kicker">Collection one · Little Packets</span><span class="eyebrow">Little Journey Kits</span><h2>Pick your next adventure</h2></div><p>Screen-free activity kits for the journeys, waits and little everyday moments that make family life.</p></div>
       <div class="product-grid" id="product-grid"></div>
     </section>
 
@@ -231,21 +338,22 @@
 
     <section id="school-uniform" class="uniform-section">
       <div class="section-heading"><div><span class="eyebrow">A new little collection</span><h2>Kids’ school uniform</h2></div><p>Everyday school essentials are on their way — practical pieces for busy mornings, school days and everything in between.</p></div>
-      <div class="uniform-intro"><div><h3 style="font-size:1.45rem;margin:0">Getting ready for the school run</h3><p>We’re planning a simple, useful range of children’s uniform basics. Exact styles, sizes, colours and prices will be added once the range and suppliers are confirmed. Please check your school’s uniform list before choosing items.</p></div><div class="uniform-icon" aria-hidden="true">🎒</div></div>
+      <div class="uniform-intro"><div><span class="section-kicker">Collection two · Little Packets</span><h3 style="font-size:1.55rem;margin:0;color:#354F43">A little help for every school day</h3><p>We’re preparing a considered range of children’s schoolwear basics — from everyday tops to PE essentials. Product sizes, colour options and prices will appear here once our range and suppliers are confirmed. School-specific colours and uniform rules can vary, so we’ll make product details clear before launch.</p></div><div class="uniform-icon" aria-hidden="true">🎒</div></div>
       <div class="uniform-grid">
         <article class="uniform-card"><div class="uniform-art" aria-hidden="true">👕</div><div class="uniform-card-body"><h3>School shirts & polos</h3><p>Everyday tops for comfortable school-day dressing.</p><span class="coming-soon">Coming soon</span></div></article>
         <article class="uniform-card"><div class="uniform-art" aria-hidden="true">👖</div><div class="uniform-card-body"><h3>Trousers & skirts</h3><p>Classic uniform separates for different school styles.</p><span class="coming-soon">Coming soon</span></div></article>
         <article class="uniform-card"><div class="uniform-art" aria-hidden="true">🧥</div><div class="uniform-card-body"><h3>Cardigans & jumpers</h3><p>Layering essentials for cooler classrooms and playgrounds.</p><span class="coming-soon">Coming soon</span></div></article>
         <article class="uniform-card"><div class="uniform-art" aria-hidden="true">⚽</div><div class="uniform-card-body"><h3>PE & sportswear</h3><p>Easy-to-wear pieces for PE lessons and active days.</p><span class="coming-soon">Coming soon</span></div></article>
       </div>
+      <div class="uniform-note"><strong>Coming soon:</strong> Uniform products are not available to purchase yet. We’ll add confirmed sizes, colours, prices and stock details before enabling add-to-basket and shared checkout.</div>
     </section>
 
     <section id="our-idea">
-      <div class="section-heading"><div><span class="eyebrow">A little less stress</span><h2>Made for real family life</h2></div><p>Because the journey is part of the adventure — even when you're waiting for dinner or stuck in traffic.</p></div>
+      <div class="section-heading"><div><span class="eyebrow">The Little Packets promise</span><h2>Thoughtful finds for growing up</h2></div><p>We’re bringing together useful, joyful things for children and the families who make every little moment matter.</p></div>
       <div class="how-grid">
-        <article class="how"><div class="number">1</div><h3>Pack a little joy</h3><p>Choose compact activities that fit in a day bag and are easy to bring out when little hands need something to do.</p></article>
-        <article class="how"><div class="number">2</div><h3>Make waiting easier</h3><p>Keep a few creative ideas ready for flights, cafes, appointments and long journeys together.</p></article>
-        <article class="how"><div class="number">3</div><h3>Enjoy the moment</h3><p>Give children a chance to draw, imagine and explore while you share the journey beside them.</p></article>
+        <article class="how"><div class="number">1</div><h3>Little moments</h3><p>Thoughtful activity ideas to bring a little creativity to journeys, days out and quiet time together.</p></article>
+        <article class="how"><div class="number">2</div><h3>Everyday essentials</h3><p>Useful schoolwear basics designed around the routines, growing sizes and busy days of childhood.</p></article>
+        <article class="how"><div class="number">3</div><h3>One happy shop</h3><p>Explore both collections under one parent brand, with one basket and a simple shopping experience as ranges become available.</p></article>
       </div>
     </section>
 
@@ -254,11 +362,11 @@
       <details><summary>What ages are these kits for?</summary><p>Age ranges depend on the final product. Each live product listing must state its verified age recommendation, small-parts warnings and supervision requirements. This prototype does not certify any product as safe.</p></details>
       <details><summary>How long does delivery take?</summary><p>Delivery estimates are not configured yet. Before launching, replace this text with the supplier's confirmed dispatch and delivery times, and update customers if an order is delayed.</p></details>
       <details><summary>Can I return an order?</summary><p>Your live returns policy must reflect UK consumer law and your actual fulfilment arrangements. Online customers generally have cancellation rights for many purchases. Do not publish a final policy until it has been checked.</p></details>
-      <details><summary>Is checkout live?</summary><p>Stripe Checkout is configured in the code, but payments work only after the owner installs the backend, adds Stripe API keys and deploys the site over HTTPS. Supplier fulfilment is not yet connected.</p></details>
+      <details><summary>How does checkout work?</summary><p>Our Stripe checkout has been successfully tested in test mode. Live payment readiness must be confirmed separately before accepting customer payments. Order processing, delivery charges and supplier fulfilment arrangements also need to be finalised before launch.</p></details>
     </section>
   </main>
-  <div class="notice">Store setup template. Product descriptions, prices, shipping, safety documentation, privacy notice and returns terms must be verified before accepting real orders.</div>
-  <footer><div class="footer-inner"><div><strong>Little Packets</strong><br>Small packets. Big adventures.<br><span>Home of Little Journey Kits</span></div><div>Contact: add your business email before launch</div><div>© <span id="year"></span> Little Journey Kits</div></div></footer>
+  <div class="notice">Our collections are growing. Product details, delivery information and customer policies will be confirmed before each range launches.</div>
+  <footer><div class="footer-inner"><div><strong>little packets</strong><br>Little things for little people.<br><span>Home of Little Journey Kits and Kids’ School Uniform</span></div><div>Contact: add your business email before launch</div><div>© <span id="year"></span> Little Packets</div></div></footer>
 </div>
 
 <div class="overlay" id="cart-overlay" aria-hidden="true">
@@ -318,7 +426,7 @@
       return `<div class="cart-line"><div class="cart-emoji">${p.emoji}</div><div><strong>${p.name}</strong><small>${money(p.price)} each</small><div class="qty"><button data-qty="${id}" data-delta="-1" aria-label="Remove one ${p.name}">−</button><span>${qty}</span><button data-qty="${id}" data-delta="1" aria-label="Add one ${p.name}">+</button></div></div><strong>${money(p.price * qty)}</strong></div>`;
     }).join('');
     items.querySelectorAll('[data-qty]').forEach(btn => btn.addEventListener('click', () => changeQty(btn.dataset.qty, Number(btn.dataset.delta))));
-    bottom.innerHTML = `<div class="cart-summary"><div class="total-line"><span>Subtotal</span><strong>${money(subtotal())}</strong></div><div class="total-line"><span>Delivery</span><span>Confirmed at launch</span></div><p class="fine-print">Shipping is confirmed before launch. Secure payment is handled by Stripe Checkout.</p><button class="button" id="checkout-button" style="width:100%;margin-top:12px">Continue to secure checkout</button><div id="checkout-area"></div></div>`;
+    bottom.innerHTML = `<div class="cart-summary"><div class="total-line"><span>Subtotal</span><strong>${money(subtotal())}</strong></div><div class="total-line"><span>Delivery</span><span>Confirmed at launch</span></div><p class="fine-print">Shipping is confirmed before launch. Payments are handled by Stripe Checkout. Test-mode checkout has been tested; live payment readiness is checked separately.</p><button class="button" id="checkout-button" style="width:100%;margin-top:12px">Continue to secure checkout</button><div id="checkout-area"></div></div>`;
     document.getElementById('checkout-button').addEventListener('click', showCheckout);
   }
   async function showCheckout() {
