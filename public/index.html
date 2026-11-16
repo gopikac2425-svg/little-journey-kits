@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Screen-free travel activity kits for little journeys, restaurant visits and rainy days.">
+  <meta name="description" content="Family-friendly finds from Little Packets, including screen-free activity kits and children’s school uniform essentials.">
   <title>Little Journey Kits | Little hands, happy journeys</title>
   <style>
     :root {
@@ -88,6 +88,20 @@
     .bundle p { line-height: 1.7; max-width: 620px; opacity: .85; }
     .bundle .button { background: var(--site-secondary); color: var(--site-on-secondary); }
     .bundle-price { font-size: 2.1rem; font-family: var(--site-font-heading); white-space: nowrap; }
+    .uniform-section { padding-top: 12px; }
+    .uniform-intro { background: var(--soft); border: 1px solid var(--border); border-radius: 22px; padding: 28px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .uniform-intro p { color: var(--muted); line-height: 1.7; max-width: 650px; margin: 8px 0 0; }
+    .uniform-intro .uniform-icon { font-size: 3.2rem; flex: 0 0 auto; }
+    .uniform-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .uniform-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+    .uniform-art { min-height: 145px; display: grid; place-items: center; background: #E1EAD9; font-size: 3.5rem; }
+    .uniform-card:nth-child(2) .uniform-art { background: #F4DAD5; }
+    .uniform-card:nth-child(3) .uniform-art { background: #F1E3D4; }
+    .uniform-card:nth-child(4) .uniform-art { background: #E4E6F0; }
+    .uniform-card-body { padding: 16px; }
+    .uniform-card h3 { margin: 0 0 7px; font-size: 1.12rem; }
+    .uniform-card p { color: var(--muted); font-size: .87rem; line-height: 1.55; margin: 0; }
+    .coming-soon { display: inline-block; margin-top: 13px; padding: 6px 9px; border-radius: 99px; background: var(--accent); color: var(--site-primary); font-size: .7rem; font-weight: bold; letter-spacing: .04em; text-transform: uppercase; }
     .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .how { padding: 22px; border-radius: 18px; background: var(--soft); }
     .how .number { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--site-secondary); color: var(--site-on-secondary); font-weight: bold; }
@@ -137,6 +151,7 @@
       .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 10px; }
       .hero-art { min-height: 330px; }
       .product-grid { grid-template-columns: 1fr 1fr; }
+      .uniform-grid { grid-template-columns: 1fr 1fr; }
       .product:last-child { grid-column: span 2; }
       .product:last-child .product-art { min-height: 180px; }
       .bundle { grid-template-columns: 1fr; }
@@ -156,6 +171,8 @@
       .section-heading { display: block; }
       .section-heading p { margin-top: 12px; }
       .product-grid { grid-template-columns: 1fr; }
+      .uniform-grid { grid-template-columns: 1fr 1fr; }
+      .uniform-intro { padding: 20px; }
       .product:last-child { grid-column: auto; }
       .product-art, .product:last-child .product-art { min-height: 205px; }
       .how-grid { grid-template-columns: 1fr; }
@@ -173,7 +190,7 @@
       <span><span class="brand-name">little journey kits</span><span class="brand-tag">LITTLE HANDS, HAPPY JOURNEYS</span></span>
     </a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#shop">Shop kits</a><a href="#our-idea">Our idea</a><a href="#faq">FAQs</a>
+      <a href="#shop">Shop kits</a><a href="#school-uniform">School uniform</a><a href="#our-idea">Our idea</a><a href="#faq">FAQs</a>
       <button class="cart-button" id="open-cart">Basket (<span id="cart-count">0</span>)</button>
     </nav>
     <button class="cart-button mobile-cart" id="open-cart-mobile" style="display:none">Basket (<span id="cart-count-mobile">0</span>)</button>
@@ -212,6 +229,17 @@
       </div>
     </section>
 
+    <section id="school-uniform" class="uniform-section">
+      <div class="section-heading"><div><span class="eyebrow">A new little collection</span><h2>Kids’ school uniform</h2></div><p>Everyday school essentials are on their way — practical pieces for busy mornings, school days and everything in between.</p></div>
+      <div class="uniform-intro"><div><h3 style="font-size:1.45rem;margin:0">Getting ready for the school run</h3><p>We’re planning a simple, useful range of children’s uniform basics. Exact styles, sizes, colours and prices will be added once the range and suppliers are confirmed. Please check your school’s uniform list before choosing items.</p></div><div class="uniform-icon" aria-hidden="true">🎒</div></div>
+      <div class="uniform-grid">
+        <article class="uniform-card"><div class="uniform-art" aria-hidden="true">👕</div><div class="uniform-card-body"><h3>School shirts & polos</h3><p>Everyday tops for comfortable school-day dressing.</p><span class="coming-soon">Coming soon</span></div></article>
+        <article class="uniform-card"><div class="uniform-art" aria-hidden="true">👖</div><div class="uniform-card-body"><h3>Trousers & skirts</h3><p>Classic uniform separates for different school styles.</p><span class="coming-soon">Coming soon</span></div></article>
+        <article class="uniform-card"><div class="uniform-art" aria-hidden="true">🧥</div><div class="uniform-card-body"><h3>Cardigans & jumpers</h3><p>Layering essentials for cooler classrooms and playgrounds.</p><span class="coming-soon">Coming soon</span></div></article>
+        <article class="uniform-card"><div class="uniform-art" aria-hidden="true">⚽</div><div class="uniform-card-body"><h3>PE & sportswear</h3><p>Easy-to-wear pieces for PE lessons and active days.</p><span class="coming-soon">Coming soon</span></div></article>
+      </div>
+    </section>
+
     <section id="our-idea">
       <div class="section-heading"><div><span class="eyebrow">A little less stress</span><h2>Made for real family life</h2></div><p>Because the journey is part of the adventure — even when you're waiting for dinner or stuck in traffic.</p></div>
       <div class="how-grid">
@@ -230,7 +258,7 @@
     </section>
   </main>
   <div class="notice">Store setup template. Product descriptions, prices, shipping, safety documentation, privacy notice and returns terms must be verified before accepting real orders.</div>
-  <footer><div class="footer-inner"><div><strong>little journey kits</strong><br>Little hands, happy journeys.</div><div>Contact: add your business email before launch</div><div>© <span id="year"></span> Little Journey Kits</div></div></footer>
+  <footer><div class="footer-inner"><div><strong>Little Packets</strong><br>Small packets. Big adventures.<br><span>Home of Little Journey Kits</span></div><div>Contact: add your business email before launch</div><div>© <span id="year"></span> Little Journey Kits</div></div></footer>
 </div>
 
 <div class="overlay" id="cart-overlay" aria-hidden="true">
