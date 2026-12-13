@@ -83,6 +83,24 @@
     .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
     .price { font-size: 1.3rem; font-weight: bold; }
     .small-button { border: 0; border-radius: 99px; padding: 10px 14px; background: var(--site-primary); color: white; font-weight: bold; }
+
+    .catalogue-tools { display:flex; align-items:center; gap:16px; margin:0 0 22px; flex-wrap:wrap; }
+    .catalogue-tools input { flex:1; min-width:220px; max-width:520px; border:1px solid var(--border); border-radius:999px; padding:13px 18px; background:var(--surface); color:var(--site-on-background); }
+    .catalogue-tools span { color:var(--muted); font-size:.88rem; }
+    .supplier-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+    .supplier-product .product-art { min-height:210px; background:#F6F2EA; padding:0; }
+    .supplier-product .product-art img { width:100%; height:210px; object-fit:contain; background:#fff; }
+    .supplier-product .product-body h3 { font-family:var(--site-font-heading); font-size:1.12rem; }
+    .supplier-product .product-body p { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+    .supplier-product .product-bottom { align-items:flex-end; flex-wrap:wrap; }
+    .supplier-product .supplier-gallery { display:flex; gap:6px; overflow-x:auto; padding:8px; background:var(--surface); }
+    .supplier-product .supplier-gallery img { width:42px; height:42px; object-fit:cover; border:1px solid var(--border); border-radius:7px; flex:0 0 auto; }
+    .supplier-product .sku-note { display:block; color:var(--muted); font-size:.72rem; margin-top:8px; }
+    .catalogue-loading { color:var(--muted); grid-column:1/-1; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    @media (max-width:1000px) { .supplier-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width:700px) { .supplier-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .supplier-product .product-art,.supplier-product .product-art img { min-height:160px; height:160px; } .supplier-product .product-body { padding:14px; } .supplier-product .product-body h3 { font-size:1rem; } }
+    @media (max-width:440px) { .supplier-grid { grid-template-columns:1fr 1fr; } .supplier-product .product-bottom { align-items:stretch; } .supplier-product .small-button { width:100%; } }
     .bundle { background: var(--site-primary); color: var(--site-on-primary); border-radius: calc(28px * var(--site-radius-scale)); padding: 38px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; }
     .bundle h2 { font-size: clamp(2rem, 3vw, 2.8rem); margin: 10px 0; }
     .bundle p { line-height: 1.7; max-width: 620px; opacity: .85; }
@@ -289,7 +307,7 @@
       <span><span class="brand-name">little packets</span><span class="brand-tag">LITTLE THINGS FOR LITTLE PEOPLE</span></span>
     </a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#collections">Shop all</a><a href="#shop">Journey kits</a><a href="#school-uniform">Schoolwear</a><a href="#our-idea">Our story</a><a href="#faq">FAQs</a>
+      <a href="#collections">Shop all</a><a href="#shop">Journey kits</a><a href="#supplier-products">Shop products</a><a href="#school-uniform">Schoolwear</a><a href="#our-idea">Our story</a><a href="#faq">FAQs</a>
       <button class="cart-button" id="open-cart">Basket (<span id="cart-count">0</span>)</button>
     </nav>
     <button class="cart-button mobile-cart" id="open-cart-mobile" style="display:none">Basket (<span id="cart-count-mobile">0</span>)</button>
@@ -327,6 +345,13 @@
     <section id="shop">
       <div class="section-heading"><div><span class="section-kicker">Collection one · Little Packets</span><span class="eyebrow">Little Journey Kits</span><h2>Pick your next adventure</h2></div><p>Screen-free activity kits for the journeys, waits and little everyday moments that make family life.</p></div>
       <div class="product-grid" id="product-grid"></div>
+    </section>
+
+
+    <section id="supplier-products">
+      <div class="section-heading"><div><span class="section-kicker">New supplier collection</span><span class="eyebrow">Little Packets finds</span><h2>Explore our products</h2></div><p>Browse products selected from our supplier catalogue. Product photographs and descriptions are supplied with each listing.</p></div>
+      <div class="catalogue-tools"><label class="sr-only" for="supplier-search">Search products</label><input id="supplier-search" type="search" placeholder="Search products…" autocomplete="off"><span id="supplier-count" aria-live="polite">Loading products…</span></div>
+      <div class="product-grid supplier-grid" id="supplier-grid"><p class="catalogue-loading">Loading supplier products…</p></div>
     </section>
 
     <section style="padding-top:0">
@@ -389,7 +414,9 @@
   const bundle = { id: 'bundle', name: 'The Little Journey Bundle', price: 24.99, emoji: '🎒', label: 'Bundle', description: 'A proposed combined travel and creative activity bundle.' };
   let cart = {};
   const money = n => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(n);
-  const allProducts = [...products, bundle];
+  let supplierProducts = [];
+  let allProducts = [...products, bundle];
+  const escapeHTML = value => String(value ?? '').replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
 
   function renderProducts() {
     document.getElementById('product-grid').innerHTML = products.map(p => `
@@ -399,6 +426,37 @@
       </article>`).join('');
     document.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => addToCart(btn.dataset.add)));
   }
+
+  function renderSupplierProducts(filter = '') {
+    const grid = document.getElementById('supplier-grid');
+    const query = filter.trim().toLowerCase();
+    const visible = supplierProducts.filter(p => !query || `${p.name} ${p.description} ${p.sku}`.toLowerCase().includes(query));
+    document.getElementById('supplier-count').textContent = `${visible.length} of ${supplierProducts.length} products`;
+    if (!visible.length) { grid.innerHTML = '<p class="catalogue-loading">No products match your search.</p>'; return; }
+    grid.innerHTML = visible.map(p => {
+      const name = escapeHTML(p.name), desc = escapeHTML(p.description), id = escapeHTML(p.id);
+      const main = escapeHTML(p.mainImage);
+      const thumbs = (p.extraImages || []).slice(0, 5).map(url => `<img src="${escapeHTML(url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('');
+      const sku = p.sku ? `<span class="sku-note">Product code: ${escapeHTML(p.sku)}</span>` : '';
+      return `<article class="product supplier-product"><div class="product-art"><img src="${main}" alt="${name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>${thumbs ? `<div class="supplier-gallery">${thumbs}</div>` : ''}<div class="product-body"><h3>${name}</h3><p>${desc}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="small-button" data-add="${id}">Add to basket +</button></div>${sku}</div></article>`;
+    }).join('');
+    grid.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => addToCart(btn.dataset.add)));
+  }
+  async function loadSupplierProducts() {
+    try {
+      const response = await fetch('/api/products');
+      if (!response.ok) throw new Error('Could not load products');
+      supplierProducts = await response.json();
+      allProducts = [...products, bundle, ...supplierProducts.map(p => ({...p, emoji:'📦'}))];
+      renderSupplierProducts(document.getElementById('supplier-search').value);
+    } catch (error) {
+      document.getElementById('supplier-grid').innerHTML = '<p class="catalogue-loading">Our supplier catalogue could not be loaded just now. Please try again later.</p>';
+      document.getElementById('supplier-count').textContent = 'Catalogue unavailable';
+    }
+  }
+  document.getElementById('supplier-search').addEventListener('input', event => renderSupplierProducts(event.target.value));
+  loadSupplierProducts();
+
   function addToCart(id) {
     cart[id] = (cart[id] || 0) + 1;
     renderCart(); showToast('Added to your basket ♡');
@@ -423,7 +481,7 @@
     }
     items.innerHTML = Object.entries(cart).map(([id, qty]) => {
       const p = allProducts.find(item => item.id === id);
-      return `<div class="cart-line"><div class="cart-emoji">${p.emoji}</div><div><strong>${p.name}</strong><small>${money(p.price)} each</small><div class="qty"><button data-qty="${id}" data-delta="-1" aria-label="Remove one ${p.name}">−</button><span>${qty}</span><button data-qty="${id}" data-delta="1" aria-label="Add one ${p.name}">+</button></div></div><strong>${money(p.price * qty)}</strong></div>`;
+      return `<div class="cart-line"><div class="cart-emoji">${p.mainImage ? `<img src="${p.mainImage}" alt="" style="width:54px;height:54px;object-fit:contain;border-radius:12px">` : p.emoji}</div><div><strong>${p.name}</strong><small>${money(p.price)} each</small><div class="qty"><button data-qty="${id}" data-delta="-1" aria-label="Remove one ${p.name}">−</button><span>${qty}</span><button data-qty="${id}" data-delta="1" aria-label="Add one ${p.name}">+</button></div></div><strong>${money(p.price * qty)}</strong></div>`;
     }).join('');
     items.querySelectorAll('[data-qty]').forEach(btn => btn.addEventListener('click', () => changeQty(btn.dataset.qty, Number(btn.dataset.delta))));
     bottom.innerHTML = `<div class="cart-summary"><div class="total-line"><span>Subtotal</span><strong>${money(subtotal())}</strong></div><div class="total-line"><span>Delivery</span><span>Confirmed at launch</span></div><p class="fine-print">Shipping is confirmed before launch. Payments are handled by Stripe Checkout. Test-mode checkout has been tested; live payment readiness is checked separately.</p><button class="button" id="checkout-button" style="width:100%;margin-top:12px">Continue to secure checkout</button><div id="checkout-area"></div></div>`;

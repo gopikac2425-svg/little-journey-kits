@@ -1,6 +1,7 @@
 const express = require('express');
 const Stripe = require('stripe');
 const path = require('path');
+const fs = require('fs');
 require('dotenv').config();
 
 const app = express();
@@ -9,12 +10,14 @@ const stripeKey = process.env.STRIPE_SECRET_KEY;
 const stripe = stripeKey ? new Stripe(stripeKey) : null;
 
 // Prices are controlled on the server. Never trust prices sent by the browser.
-// These IDs and prices must match the storefront and your actual supplier costs.
+// The server-side retail prices must match the imported storefront catalogue.
+const supplierProducts = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'supplier-products.json'), 'utf8'));
 const CATALOG = {
   travel: { name: 'Tiny Traveller Activity Kit', unit_amount: 1999 },
   creative: { name: 'Little Creative Pack', unit_amount: 1499 },
   quiet: { name: 'Quiet-Time Adventure Kit', unit_amount: 2499 },
-  bundle: { name: 'The Little Journey Bundle', unit_amount: 2499 }
+  bundle: { name: 'The Little Journey Bundle', unit_amount: 2499 },
+  ...Object.fromEntries(supplierProducts.map(p => [p.id, { name: p.name, unit_amount: p.unitAmount, sku: p.sku }]))
 };
 
 // Stripe requires the raw request body for webhook signature verification.
@@ -51,11 +54,14 @@ app.post('/api/stripe-webhook', express.raw({ type: 'application/json' }), (req,
 app.use(express.json({ limit: '20kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Supplier catalogue: product details and images come from the supplied CSV.
+app.get('/api/products', (_req, res) => res.json(supplierProducts));
+
 app.post('/api/create-checkout-session', async (req, res) => {
   if (!stripe) return res.status(503).json({ error: 'Payments are not configured yet. Add STRIPE_SECRET_KEY to the server environment.' });
   try {
     const incoming = req.body?.items;
-    if (!Array.isArray(incoming) || incoming.length < 1 || incoming.length > 20) {
+    if (!Array.isArray(incoming) || incoming.length < 1 || incoming.length > 100) {
       return res.status(400).json({ error: 'Your basket is empty or invalid.' });
     }
     const quantities = new Map();
@@ -72,7 +78,7 @@ app.post('/api/create-checkout-session', async (req, res) => {
       price_data: {
         currency: 'gbp',
         unit_amount: CATALOG[id].unit_amount,
-        product_data: { name: CATALOG[id].name }
+        product_data: { name: CATALOG[id].name, metadata: CATALOG[id].sku ? { supplier_sku: CATALOG[id].sku } : {} }
       }
     }));
 
