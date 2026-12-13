@@ -84,6 +84,14 @@
     .price { font-size: 1.3rem; font-weight: bold; }
     .small-button { border: 0; border-radius: 99px; padding: 10px 14px; background: var(--site-primary); color: white; font-weight: bold; }
 
+    .category-filters { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 20px; }
+    .category-filter { display:inline-flex; align-items:center; gap:9px; border:1px solid var(--border); border-radius:999px; padding:10px 15px; background:var(--surface); color:var(--site-on-background); font:inherit; font-size:.88rem; cursor:pointer; transition:background .18s ease,border-color .18s ease,transform .18s ease; }
+    .category-filter:hover { transform:translateY(-1px); border-color:var(--site-primary); }
+    .category-filter.active { background:var(--site-primary); border-color:var(--site-primary); color:#fff; }
+    .category-filter span { display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 6px; border-radius:99px; background:#0000000d; font-size:.74rem; font-weight:700; }
+    .category-filter.active span { background:#ffffff28; }
+    .supplier-category { display:inline-flex; align-items:center; width:max-content; max-width:100%; margin:0 0 9px; padding:5px 9px; border-radius:99px; background:#edf2ed; color:#34574b; font-size:.72rem; font-weight:700; letter-spacing:.01em; }
+    .supplier-product .product-body h3 { margin-top:0; }
     .catalogue-tools { display:flex; align-items:center; gap:16px; margin:0 0 22px; flex-wrap:wrap; }
     .catalogue-tools input { flex:1; min-width:220px; max-width:520px; border:1px solid var(--border); border-radius:999px; padding:13px 18px; background:var(--surface); color:var(--site-on-background); }
     .catalogue-tools span { color:var(--muted); font-size:.88rem; }
@@ -350,6 +358,12 @@
 
     <section id="supplier-products">
       <div class="section-heading"><div><span class="section-kicker">New supplier collection</span><span class="eyebrow">Little Packets finds</span><h2>Explore our products</h2></div><p>Browse products selected from our supplier catalogue. Product photographs and descriptions are supplied with each listing.</p></div>
+      <div class="category-filters" role="group" aria-label="Filter products by collection">
+        <button class="category-filter active" type="button" data-category="all" aria-pressed="true">All collections <span id="count-all">624</span></button>
+        <button class="category-filter" type="button" data-category="activity" aria-pressed="false">Activity &amp; Play <span id="count-activity">0</span></button>
+        <button class="category-filter" type="button" data-category="school" aria-pressed="false">School &amp; Uniform Kits <span id="count-school">0</span></button>
+        <button class="category-filter" type="button" data-category="lifestyle" aria-pressed="false">Little Lifestyle &amp; Gifts <span id="count-lifestyle">0</span></button>
+      </div>
       <div class="catalogue-tools"><label class="sr-only" for="supplier-search">Search products</label><input id="supplier-search" type="search" placeholder="Search products…" autocomplete="off"><span id="supplier-count" aria-live="polite">Loading products…</span></div>
       <div class="product-grid supplier-grid" id="supplier-grid"><p class="catalogue-loading">Loading supplier products…</p></div>
     </section>
@@ -427,27 +441,51 @@
     document.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => addToCart(btn.dataset.add)));
   }
 
+  let activeSupplierCategory = 'all';
+  function updateCategoryCounts() {
+    const counts = { all: supplierProducts.length, activity: 0, school: 0, lifestyle: 0 };
+    supplierProducts.forEach(p => { if (counts[p.category] !== undefined) counts[p.category]++; });
+    document.getElementById('count-all').textContent = counts.all;
+    document.getElementById('count-activity').textContent = counts.activity;
+    document.getElementById('count-school').textContent = counts.school;
+    document.getElementById('count-lifestyle').textContent = counts.lifestyle;
+  }
   function renderSupplierProducts(filter = '') {
     const grid = document.getElementById('supplier-grid');
     const query = filter.trim().toLowerCase();
-    const visible = supplierProducts.filter(p => !query || `${p.name} ${p.description} ${p.sku}`.toLowerCase().includes(query));
+    const visible = supplierProducts.filter(p => {
+      const matchesCategory = activeSupplierCategory === 'all' || p.category === activeSupplierCategory;
+      const matchesSearch = !query || `${p.name} ${p.description} ${p.sku}`.toLowerCase().includes(query);
+      return matchesCategory && matchesSearch;
+    });
     document.getElementById('supplier-count').textContent = `${visible.length} of ${supplierProducts.length} products`;
-    if (!visible.length) { grid.innerHTML = '<p class="catalogue-loading">No products match your search.</p>'; return; }
+    if (!visible.length) { grid.innerHTML = '<p class="catalogue-loading">No products in this collection match your search. Try another collection or clear your search.</p>'; return; }
     grid.innerHTML = visible.map(p => {
       const name = escapeHTML(p.name), desc = escapeHTML(p.description), id = escapeHTML(p.id);
       const main = escapeHTML(p.mainImage);
+      const categoryLabel = escapeHTML(p.categoryLabel || 'Little Finds');
       const thumbs = (p.extraImages || []).slice(0, 5).map(url => `<img src="${escapeHTML(url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('');
       const sku = p.sku ? `<span class="sku-note">Product code: ${escapeHTML(p.sku)}</span>` : '';
-      return `<article class="product supplier-product"><div class="product-art"><img src="${main}" alt="${name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>${thumbs ? `<div class="supplier-gallery">${thumbs}</div>` : ''}<div class="product-body"><h3>${name}</h3><p>${desc}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="small-button" data-add="${id}">Add to basket +</button></div>${sku}</div></article>`;
+      return `<article class="product supplier-product"><div class="product-art"><img src="${main}" alt="${name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>${thumbs ? `<div class="supplier-gallery">${thumbs}</div>` : ''}<div class="product-body"><span class="supplier-category">${categoryLabel}</span><h3>${name}</h3><p>${desc}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="small-button" data-add="${id}">Add to basket +</button></div>${sku}</div></article>`;
     }).join('');
     grid.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => addToCart(btn.dataset.add)));
   }
+  document.querySelectorAll('[data-category]').forEach(btn => btn.addEventListener('click', () => {
+    activeSupplierCategory = btn.dataset.category;
+    document.querySelectorAll('[data-category]').forEach(option => {
+      const selected = option === btn;
+      option.classList.toggle('active', selected);
+      option.setAttribute('aria-pressed', String(selected));
+    });
+    renderSupplierProducts(document.getElementById('supplier-search').value);
+  }));
   async function loadSupplierProducts() {
     try {
       const response = await fetch('/api/products');
       if (!response.ok) throw new Error('Could not load products');
       supplierProducts = await response.json();
       allProducts = [...products, bundle, ...supplierProducts.map(p => ({...p, emoji:'📦'}))];
+      updateCategoryCounts();
       renderSupplierProducts(document.getElementById('supplier-search').value);
     } catch (error) {
       document.getElementById('supplier-grid').innerHTML = '<p class="catalogue-loading">Our supplier catalogue could not be loaded just now. Please try again later.</p>';

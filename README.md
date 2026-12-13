@@ -52,3 +52,8 @@ The supplied `abc-dropship-products.csv` has been imported into `data/supplier-p
 The source CSV contains duplicate and blank supplier SKUs, so each row has a unique internal product ID (`abc-0001` etc.). The supplier SKU is retained separately where present.
 
 This import adds products to the storefront and Stripe checkout catalogue only. It does not establish an ABC Imports dropshipping agreement, synchronise supplier stock, submit orders to the supplier, calculate delivery charges, or automate returns/tracking. Confirm supplier terms and test product image availability before enabling live sales.
+
+
+## Supplier catalogue collections
+
+The imported ABC supplier catalogue is organised into three storefront collections: **Activity & Play**, **School & Uniform Kits**, and **Little Lifestyle & Gifts**. Collection assignment is stored in `data/supplier-products.json` and the pricing CSV. The storefront supports collection filters and search. Review product descriptions and supplier details before launch.
